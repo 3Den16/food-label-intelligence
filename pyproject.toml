@@ -1,0 +1,138 @@
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "food-label-intelligence"
+version = "0.1.0"
+description = "Data pipeline delivering structured nutrition and allergen insights for brands and diet apps."
+authors = ["Naina Garg <naina.garg0208@gmail.com>"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "orchestration" }]
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.13"
+# Dagster and GCP integration
+dagster = ">=1.5.7"
+dagster-webserver = ">=1.5.7"  # NEW: For running Dagster UI
+dagster-gcp = "0.24.8"  # NEW: GCP integration for Dagster
+pendulum = ">=3.0"
+
+# DBT
+dbt-core = "^1.5.0"
+dbt-bigquery = "^1.5.0"  # NEW: DBT adapter for BigQuery
+
+# Google Cloud
+google-cloud-bigquery = "^3.0.0"
+google-cloud-storage = "^2.10.0"  # NEW: For GCS operations
+google-auth = "^2.17.0"  # NEW: Authentication
+
+# API
+fastapi = "^0.95.0"
+uvicorn = "^0.22.0"  # NEW: ASGI server for FastAPI
+
+# Data processing
+requests = "^2.28.0"
+pandas = "^2.0.0"
+numpy = "^2.0"
+pyarrow = "^17.0.0"  # NEW: For efficient parquet handling
+
+# ML / AI
+transformers = "4.57.0"
+huggingface_hub = "0.35.3"
+
+# Utilities
+python-dotenv = "^1.0.0"  # NEW: For environment variable management
+
+# Dev / tooling grouped per Poetry recommendation
+[tool.poetry.group.dev]
+optional = true
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.0"
+pytest-cov = "^4.1.0"  # NEW: Code coverage
+black = "^23.0"
+flake8 = "^6.0"
+isort = "^5.12"
+pre-commit = "^3.5.0"  # NEW: Updated version
+sqlfluff = "^3.4.2"
+sqlfluff-templater-dbt = "^3.4.2"
+mypy = "^1.4.0"  # NEW: Static type checking
+dagster-webserver = "^1.0.0"  # For local development
+
+[tool.poetry.scripts]
+run-pipeline = "orchestration.definitions:main"
+start-api = "api.main:app"
+
+# Black configuration
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+# isort configuration (compatible with Black)
+[tool.isort]
+profile = "black"
+line_length = 100
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+
+# pytest configuration
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=orchestration --cov=api --cov-report=term-missing"
+
+# mypy configuration
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+follow_imports = "normal"
+ignore_missing_imports = true
+
+# Coverage configuration
+[tool.coverage.run]
+source = ["orchestration", "api"]
+omit = ["*/tests/*", "*/test_*.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "@abstractmethod",
+]
+
+# pre-commit configuration
+[tool.pre-commit]
+exclude = "^dbt/"
