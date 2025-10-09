@@ -1,2 +1,3 @@
-dbt/*
+dbt_project/*
 *.sql
+*.yml

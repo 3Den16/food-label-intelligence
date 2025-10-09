@@ -1,0 +1,12 @@
+default:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      threads: 16
+      database: jaffle-shop-472611
+      schema: dbt_ngarg
+      method: service-account
+      keyfile: D:\DBT\credentials\jaffle-shop-472611-b42cfc838a26.json
+      location: us-east1
+      dataproc_batch: null

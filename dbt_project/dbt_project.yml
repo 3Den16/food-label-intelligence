@@ -1,0 +1,44 @@
+name: 'food_label_intelligence'
+version: '1.0.0'
+config-version: 2
+
+profile: 'default'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  food_label_intelligence:
+    +schema: food_intelligence
+    # Staging layer - light transformations
+    staging:
+      +materialized: view
+      +schema: staging
+
+    # Intermediate layer - business logic
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+
+    # Mart layer - final models
+    marts:
+      +materialized: table
+      +schema: marts
+      nutrition:
+        +materialized: incremental
+        +unique_key: code
+        +on_schema_change: sync_all_columns
+      allergens:
+        +materialized: table
+      products:
+        +materialized: incremental
+        +unique_key: code

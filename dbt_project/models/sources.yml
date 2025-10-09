@@ -1,0 +1,43 @@
+version: 2
+
+sources:
+  - name: food_intelligence
+    description: Raw OpenFoodFacts data loaded from GCS
+    database: jaffle-shop-472611
+    schema: food_intelligence
+    tables:
+      - name: openfoodfacts_raw
+        description: Raw product data from OpenFoodFacts dataset
+        columns:
+          - name: code
+            description: Unique product barcode/identifier
+
+          - name: product_name
+            description: Name of the product
+
+          - name: brands
+            description: Brand name(s)
+
+          - name: categories
+            description: Product categories (comma-separated)
+
+          - name: last_modified_t
+            description: Unix timestamp of last modification
+
+          - name: energy_100g
+            description: Energy content per 100g (kJ)
+
+          - name: proteins_100g
+            description: Protein content per 100g (g)
+
+          - name: fat_100g
+            description: Fat content per 100g (g)
+
+          - name: carbohydrates_100g
+            description: Carbohydrate content per 100g (g)
+
+          - name: allergens
+            description: Known allergens
+
+          - name: traces
+            description: Possible allergen traces

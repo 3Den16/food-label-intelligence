@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_openfoodfacts__products
+    description: Cleaned and standardized OpenFoodFacts product data
+    columns:
+      - name: product_code
+        description: Unique product barcode (primary key)
+        tests:
+          - not_null
+          - unique
+
+      - name: main_product_name
+        description: Product name
+        tests:
+          - not_null
+
+      - name: last_modified_at
+        description: Timestamp of last modification
+        tests:
+          - not_null

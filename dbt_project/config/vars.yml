@@ -1,0 +1,13 @@
+vars:
+  # Completeness weights for scoring
+  completeness_weights:
+    product_name: 10
+    brands: 8
+    categories: 8
+    energy_100g: 7
+    proteins_100g: 7
+    fat_100g: 7
+    carbohydrates_100g: 7
+    allergens: 9
+    ingredients_text: 6
+    packaging: 5
